@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Day02MVC.Models.Departments>
+@{
+    ViewData["Title"] = "All Departments";
+}
+
+<h2>All Departments</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Students</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.Name</td>
+                <td>@(d.Students?.Count() ?? 0)</td>
+                <td>
+                    <a asp-controller="Department" asp-action="ShowDetails" asp-route-id="@d.Id">Details</a> |
+                    <a asp-controller="Department" asp-action="DepartmentDetailsVM" asp-route-id="@d.Id">VM View</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Department" asp-action="Add" class="btn btn-primary">Add Department</a>

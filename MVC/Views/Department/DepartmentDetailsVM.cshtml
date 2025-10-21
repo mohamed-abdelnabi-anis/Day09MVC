@@ -1,0 +1,24 @@
+﻿@model Day02MVC.ViewModels.DeptWithExtraInfoViewModel
+@{
+    ViewData["Title"] = "Department - ViewModel";
+}
+
+<h2>@Model.DepartmentName</h2>
+<p><strong>State:</strong> @Model.DepartmentState</p>
+
+@if (Model.StudentsOver25 != null && Model.StudentsOver25.Any())
+{
+    <div class="form-group">
+        <label>Students (Age > 25)</label>
+        <select class="form-control">
+            @foreach (var s in Model.StudentsOver25)
+            {
+                <option value="@s.Value">@s.Text</option>
+            }
+        </select>
+    </div>
+}
+else
+{
+    <p>No students older than 25.</p>
+}

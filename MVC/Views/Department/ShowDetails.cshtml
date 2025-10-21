@@ -1,0 +1,25 @@
+﻿@model Day02MVC.Models.Departments
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<h2>Department Details</h2>
+
+<p><strong>Id:</strong> @Model.Id</p>
+<p><strong>Name:</strong> @Model.Name</p>
+
+<h3>Students</h3>
+@if (Model.Students != null && Model.Students.Any())
+{
+    <ul>
+        @foreach (var student in Model.Students)
+        {
+            <li>@student.Name (Age: @student.Age)</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No students in this department.</p>
+}
